@@ -1,0 +1,1223 @@
+/**
+ * CSS files with the .module.css suffix will be treated as CSS modules
+ * and scoped locally.
+ */
+
+.heroBanner {
+  padding: 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    /* Animated subtle pattern overlay */
+    radial-gradient(circle at 10% 20%, rgba(102, 126, 234, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 90% 80%, rgba(118, 75, 162, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(118, 75, 162, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 30%, rgba(102, 126, 234, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 20% 70%, rgba(118, 75, 162, 0.02) 1px, transparent 1px),
+    /* Main gradient background */
+    linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #16213e 70%, #0f3460 100%);
+  background-size:
+    200px 200px,
+    180px 180px,
+    150px 150px,
+    120px 120px,
+    100px 100px,
+    80px 80px,
+    100% 100%;
+  background-position:
+    0 0,
+    40px 60px,
+    70px 30px,
+    20px 80px,
+    60px 40px,
+    80px 70px,
+    0 0;
+  width: 100vw;
+  height: 100vh;
+  margin-left: calc(-50vw + 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Add animated texture elements */
+.heroBanner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    /* Subtle noise texture */
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.02),
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 2px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.02),
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  pointer-events: none;
+  animation: textureMove 20s linear infinite;
+}
+
+@keyframes textureMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(10px, 10px); }
+}
+
+/* Add floating particles */
+.heroBanner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(102, 126, 234, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 85% 15%, rgba(118, 75, 162, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 15% 85%, rgba(102, 126, 234, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 85% 85%, rgba(118, 75, 162, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 50% 50%, rgba(102, 126, 234, 0.05) 4px, transparent 4px);
+  background-size: 200px 200px, 250px 250px, 300px 300px, 350px 350px, 400px 400px;
+  pointer-events: none;
+  animation: particlesFloat 30s linear infinite;
+}
+
+@keyframes particlesFloat {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(10px, 10px); }
+  50% { transform: translate(0, 20px); }
+  75% { transform: translate(-10px, 10px); }
+}
+
+
+/* Animation keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+
+/* What You Will Learn Section */
+.whatYouWillLearnSection {
+  padding: 4rem 0;
+  background:
+    /* Animated subtle pattern overlay */
+    radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 90% 80%, rgba(74, 0, 224, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 30% 40%, rgba(138, 43, 226, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(74, 0, 224, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 30%, rgba(138, 43, 226, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 20% 70%, rgba(74, 0, 224, 0.02) 1px, transparent 1px),
+    /* Main gradient background */
+    linear-gradient(135deg, #141e30 0%, #243b55 100%);
+  background-size:
+    200px 200px,
+    180px 180px,
+    150px 150px,
+    120px 120px,
+    100px 100px,
+    80px 80px,
+    100% 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.whatYouWillLearnTitle {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: white;
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  font-weight: 700;
+}
+
+.whatYouWillLearnTitle::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(135deg, #9608b3 0%, #8e05fd 100%);
+  margin: 1.5rem auto;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.whatYouWillLearnSubtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 3rem;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.learningCardsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+}
+
+.learningCard {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.learningCard::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #910d12, #fad0c4, #a1c4fd, #c2e9fb, #ff9a9e);
+  z-index: -1;
+  border-radius: 22px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: gradientShift 8s ease infinite;
+}
+
+.learningCard:hover::before {
+  opacity: 1;
+}
+
+.learningCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.learningCardIcon {
+  font-size: 2.5rem;
+  margin-bottom: 1.2rem;
+  color: white;
+}
+
+.learningCardTitle {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.8rem;
+}
+
+.learningCardDescription {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Responsive design for What You Will Learn section */
+@media (max-width: 768px) {
+  .whatYouWillLearnSection {
+    padding: 3rem 0;
+  }
+
+  .whatYouWillLearnTitle {
+    font-size: 2rem;
+  }
+
+  .whatYouWillLearnSubtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    padding: 0 1rem;
+  }
+
+  .learningCardsContainer {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    padding: 0 1rem;
+  }
+
+  .learningCard {
+    padding: 1.5rem 1rem;
+    margin: 0 0.5rem;
+  }
+
+  .learningCardIcon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .learningCardTitle {
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .learningCardDescription {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .whatYouWillLearnSection {
+    padding: 2rem 0;
+  }
+
+  .whatYouWillLearnTitle {
+    font-size: 1.7rem;
+  }
+
+  .whatYouWillLearnTitle::after {
+    width: 80px;
+    height: 4px;
+    margin: 1rem auto;
+  }
+
+  .whatYouWillLearnSubtitle {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .learningCardsContainer {
+    gap: 1rem;
+    padding: 0 0.75rem;
+  }
+
+  .learningCard {
+    padding: 1.2rem 0.75rem;
+    border-radius: 16px;
+  }
+
+  .learningCardIcon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .learningCardTitle {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .learningCardDescription {
+    font-size: 0.85rem;
+  }
+}
+
+/* Technologies Used Section */
+.technologiesSection {
+  padding: 4rem 0;
+  background:
+    /* Animated subtle pattern overlay */
+    radial-gradient(circle at 10% 20%, rgba(161, 196, 252, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 90% 80%, rgba(194, 233, 251, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 30% 40%, rgba(161, 196, 252, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(194, 233, 251, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 30%, rgba(161, 196, 252, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 20% 70%, rgba(194, 233, 251, 0.02) 1px, transparent 1px),
+    /* Main gradient background */
+    linear-gradient(135deg, #141e30 0%, #243b55 100%);
+  background-size:
+    200px 200px,
+    180px 180px,
+    150px 150px,
+    120px 120px,
+    100px 100px,
+    80px 80px,
+    100% 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.technologiesTitle {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: white;
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  font-weight: 700;
+}
+
+.technologiesTitle::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+  margin: 1.5rem auto;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.technologiesSubtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 3rem;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.technologiesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem;
+  padding: 0 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.technologyItem {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.technologyItem::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  background: linear-gradient(45deg, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1, #a1c4fd);
+  z-index: -1;
+  border-radius: 18px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: gradientShift 6s ease infinite;
+}
+
+.technologyItem:hover::before {
+  opacity: 0.3;
+}
+
+.technologyItem:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.technologyIcon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+.technologyName {
+  color: white;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Dark mode specific styles - updated for enhanced texture background */
+html[data-theme='dark'] .heroBanner {
+  background:
+    /* Animated subtle pattern overlay */
+    radial-gradient(circle at 10% 20%, rgba(102, 126, 234, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 90% 80%, rgba(118, 75, 162, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(118, 75, 162, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 30%, rgba(102, 126, 234, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 20% 70%, rgba(118, 75, 162, 0.02) 1px, transparent 1px),
+    /* Main gradient background */
+    linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #16213e 70%, #0f3460 100%);
+  background-size:
+    200px 200px,
+    180px 180px,
+    150px 150px,
+    120px 120px,
+    100px 100px,
+    80px 80px,
+    100% 100%;
+  background-position:
+    0 0,
+    40px 60px,
+    70px 30px,
+    20px 80px,
+    60px 40px,
+    80px 70px,
+    0 0;
+}
+
+.heroBanner > div {
+  position: relative;
+  z-index: 2;
+}
+
+.heroContent {
+  text-align: center;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 2rem;
+}
+
+/* Hero title and subtitle styling */
+.hero__title {
+  font-size: 4rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  margin-bottom: 1.5rem;
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 4px 8px rgba(0,0,0,0.4); }
+  to { text-shadow: 0 6px 12px rgba(255,255,255,0.3); }
+}
+
+.hero__title::after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 6px;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  margin: 2rem auto;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  animation: linePulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes linePulse {
+  from { opacity: 0.8; transform: scaleX(1); }
+  to { opacity: 1; transform: scaleX(1.1); }
+}
+
+.hero__subtitle {
+  font-size: 1.8rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin-bottom: 2.5rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Responsive adjustments for hero section on smaller screens */
+@media (max-width: 996px) {
+  .heroBanner {
+    height: auto;
+    min-height: 100vh;
+    padding: 4rem 2rem;
+  }
+
+  .heroContent {
+    padding: 0 1.5rem;
+  }
+
+  .hero__title {
+    font-size: 3rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.5rem;
+  }
+
+  .booksBubbleContent {
+    padding: 1.5rem;
+  }
+
+  .booksBubbleTitle {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroBanner {
+    padding: 3rem 1.5rem;
+  }
+
+  .heroContent {
+    padding: 0 1rem;
+  }
+
+  .hero__title {
+    font-size: 2.5rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.3rem;
+  }
+
+  .hero__title::after {
+    width: 100px;
+    height: 5px;
+    margin: 1.5rem auto;
+  }
+
+  .booksBubbleItem {
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroBanner {
+    padding: 2rem 1rem;
+  }
+
+  .heroContent {
+    padding: 0 0.5rem;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .hero__title::after {
+    width: 80px;
+    height: 4px;
+    margin: 1rem auto;
+  }
+
+  .booksBubbleContent {
+    padding: 1rem;
+    margin: 0 0.5rem;
+  }
+
+  .booksBubbleTitle {
+    font-size: 1.1rem;
+  }
+
+  .booksBubbleItem {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.8rem;
+  }
+}
+
+/* Dark mode specific styles */
+html[data-theme='dark'] .heroBanner {
+  background: linear-gradient(135deg, #0d1b2a, #1b263b, #2c1810);
+}
+
+/* Ensure proper text colors in dark mode */
+html[data-theme='dark'] .hero__title {
+  color: var(--ifm-color-primary-white);
+}
+
+html[data-theme='dark'] .hero__title::after {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+}
+
+html[data-theme='dark'] .hero__subtitle {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme='dark'] .button--secondary {
+  color: var(--ifm-color-primary-white);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+html[data-theme='dark'] .button--secondary:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: var(--ifm-color-primary-white);
+}
+
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 2rem;
+  }
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Books Bubble Styles */
+.booksBubble {
+  margin-top: 2rem;
+  display: inline-block;
+  position: relative;
+}
+
+.booksBubbleContent {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 40px rgba(31, 38, 135, 0.25);
+  max-width: 500px;
+  margin: 0 auto;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.booksBubbleContent::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+  z-index: -1;
+  border-radius: 22px;
+  opacity: 0.3;
+  transition: opacity 0.4s ease;
+}
+
+.booksBubbleContent:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(31, 38, 135, 0.4);
+}
+
+.booksBubbleContent:hover::before {
+  opacity: 0.5;
+}
+
+.booksBubbleTitle {
+  color: white;
+  font-size: 1.4rem;
+  margin: 0 0 1rem 0;
+  text-align: center;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.booksBubbleItems {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.booksBubbleItem {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.booksBubbleItem {
+  display: block;
+  padding: 1rem 1.5rem;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0.25rem 0;
+}
+
+.booksBubbleItem:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transform: translateX(8px) scale(1.02);
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+  border-color: transparent;
+}
+
+/* Dark mode styles for books bubble */
+html[data-theme='dark'] .booksBubbleContent {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme='dark'] .booksBubbleItem {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme='dark'] .booksBubbleItem:hover {
+  color: white;
+}
+
+.hideFeatured {
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  left: -9999px;
+}
+
+/* Book Overview Section */
+.bookOverviewSection {
+  padding: 4rem 0;
+  background:
+    /* Animated subtle pattern overlay */
+    radial-gradient(circle at 10% 20%, rgba(102, 126, 234, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 90% 80%, rgba(118, 75, 162, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(118, 75, 162, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 30%, rgba(102, 126, 234, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 20% 70%, rgba(118, 75, 162, 0.02) 1px, transparent 1px),
+    /* Main gradient background */
+    linear-gradient(135deg, #141e30 0%, #243b55 100%);
+  background-size:
+    200px 200px,
+    180px 180px,
+    150px 150px,
+    120px 120px,
+    100px 100px,
+    80px 80px,
+    100% 100%;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bookOverviewContainer {
+  display: flex;
+  width: 90%;
+  max-width: 1200px;
+  min-height: 60vh;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bookOverviewContainer:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+}
+
+.bookImageColumn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.bookIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.iconSvg {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  max-height: 80%;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+  object-fit: contain; /* Ensure SVG scales properly */
+}
+
+.iconSvg:hover {
+  transform: scale(1.03) translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Enhanced responsive behavior for the SVG chip on smaller screens */
+@media (max-width: 768px) {
+  .iconSvg {
+    max-width: 150px;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .iconSvg {
+    max-width: 120px;
+    height: auto;
+  }
+}
+
+.bookContentColumn {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem;
+  color: white;
+}
+
+.bookContentWrapper {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.bookTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: white;
+  line-height: 1.3;
+}
+
+.bookDescription {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.bookActions {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Enhanced responsive design for smaller screens */
+@media screen and (max-width: 996px) {
+  .bookOverviewSection {
+    padding: 2rem 0;
+    min-height: auto;
+  }
+
+  .bookOverviewContainer {
+    flex-direction: column;
+    min-height: auto;
+    padding: 1.5rem;
+    width: 95%;
+  }
+
+  .bookImageColumn,
+  .bookContentColumn {
+    width: 100%;
+    padding: 1.5rem;
+  }
+
+  .bookImageColumn {
+    padding-bottom: 1rem;
+  }
+
+  .bookContentColumn {
+    padding-top: 1rem;
+  }
+
+  .iconSvg {
+    max-width: 150px;
+    max-height: 200px;
+  }
+
+  .bookTitle {
+    font-size: 1.5rem;
+  }
+
+  .bookDescription {
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .bookOverviewSection {
+    padding: 2rem 0;
+  }
+
+  .bookOverviewContainer {
+    padding: 1rem;
+  }
+
+  .bookImageColumn,
+  .bookContentColumn {
+    padding: 1rem;
+  }
+
+  .iconSvg {
+    max-width: 120px;
+    max-height: 180px;
+  }
+
+  .bookTitle {
+    font-size: 1.3rem;
+  }
+
+  .bookDescription {
+    font-size: 0.9rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .bookOverviewSection {
+    padding: 1.5rem 0;
+  }
+
+  .bookOverviewContainer {
+    width: 98%;
+    border-radius: 20px;
+  }
+
+  .bookImageColumn,
+  .bookContentColumn {
+    padding: 0.75rem;
+  }
+
+  .iconSvg {
+    max-width: 100px;
+    max-height: 150px;
+  }
+
+  .bookTitle {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .bookDescription {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .bookActions {
+    margin-top: 1rem;
+  }
+}
+
+/* Enhanced section styling */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Enhanced section titles */
+section h2 {
+  position: relative;
+  z-index: 2;
+}
+
+/* Enhanced section backgrounds */
+.whatYouWillLearnSection,
+.technologiesSection {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0;
+}
+
+/* Enhanced learning cards */
+.learningCard {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  transform: translateY(0);
+  z-index: 2;
+}
+
+.learningCard:hover {
+  transform: translateY(-10px) scale(1.02);
+  z-index: 3;
+}
+
+/* Enhanced technology items */
+.technologyItem {
+  transition: all 0.3s ease;
+  transform: translateY(0);
+}
+
+.technologyItem:hover {
+  transform: translateY(-8px) scale(1.05);
+  z-index: 3;
+}
+
+/* Responsive design for smaller screens */
+@media screen and (max-width: 996px) {
+  .bookOverviewContainer {
+    flex-direction: column;
+    height: auto;
+    padding: 2rem 1rem;
+  }
+
+  .bookImageColumn,
+  .bookContentColumn {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .bookOverviewSection {
+    height: 100vh; /* Adjusted height for mobile */
+    padding: 2rem 0;
+  }
+
+  .whatYouWillLearnSection,
+  .technologiesSection {
+    padding: 3rem 0;
+  }
+}
+
+/* Dark mode specific styles for gradients */
+html[data-theme='dark'] .heroBanner {
+  background:
+    /* Animated subtle pattern overlay */
+    radial-gradient(circle at 10% 20%, rgba(102, 126, 234, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 90% 80%, rgba(118, 75, 162, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(118, 75, 162, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 30%, rgba(102, 126, 234, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 20% 70%, rgba(118, 75, 162, 0.02) 1px, transparent 1px),
+    /* Main gradient background */
+    linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #16213e 70%, #0f3460 100%);
+  background-size:
+    200px 200px,
+    180px 180px,
+    150px 150px,
+    120px 120px,
+    100px 100px,
+    80px 80px,
+    100% 100%;
+  background-position:
+    0 0,
+    40px 60px,
+    70px 30px,
+    20px 80px,
+    60px 40px,
+    80px 70px,
+    0 0;
+}
+
+/* Dark mode animated elements */
+html[data-theme='dark'] .heroBanner::before {
+  background:
+    /* Subtle noise texture */
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.02),
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 2px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.02),
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+}
+
+html[data-theme='dark'] .heroBanner::after {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(102, 126, 234, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 85% 15%, rgba(118, 75, 162, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 15% 85%, rgba(102, 126, 234, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 85% 85%, rgba(118, 75, 162, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 50% 50%, rgba(102, 126, 234, 0.05) 4px, transparent 4px);
+  background-size: 200px 200px, 250px 250px, 300px 300px, 350px 350px, 400px 400px;
+}
+
+html[data-theme='dark'] .whatYouWillLearnSection {
+  background:
+    /* Animated subtle pattern overlay */
+    radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 90% 80%, rgba(74, 0, 224, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 30% 40%, rgba(138, 43, 226, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(74, 0, 224, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 30%, rgba(138, 43, 226, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 20% 70%, rgba(74, 0, 224, 0.02) 1px, transparent 1px),
+    /* Main gradient background */
+    linear-gradient(135deg, #141e30 0%, #243b55 100%);
+  background-size:
+    200px 200px,
+    180px 180px,
+    150px 150px,
+    120px 120px,
+    100px 100px,
+    80px 80px,
+    100% 100%;
+}
+
+html[data-theme='dark'] .technologiesSection {
+  background:
+    /* Animated subtle pattern overlay */
+    radial-gradient(circle at 10% 20%, rgba(161, 196, 252, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 90% 80%, rgba(194, 233, 251, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 30% 40%, rgba(161, 196, 252, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(194, 233, 251, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 30%, rgba(161, 196, 252, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 20% 70%, rgba(194, 233, 251, 0.02) 1px, transparent 1px),
+    /* Main gradient background */
+    linear-gradient(135deg, #141e30 0%, #243b55 100%);
+  background-size:
+    200px 200px,
+    180px 180px,
+    150px 150px,
+    120px 120px,
+    100px 100px,
+    80px 80px,
+    100% 100%;
+}
+
+html[data-theme='dark'] .bookOverviewSection {
+  background:
+    /* Animated subtle pattern overlay */
+    radial-gradient(circle at 10% 20%, rgba(102, 126, 234, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 90% 80%, rgba(118, 75, 162, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 30% 40%, rgba(102, 126, 234, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgba(118, 75, 162, 0.03) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 30%, rgba(102, 126, 234, 0.02) 1px, transparent 1px),
+    radial-gradient(circle at 20% 70%, rgba(118, 75, 162, 0.02) 1px, transparent 1px),
+    /* Main gradient background */
+    linear-gradient(135deg, #141e30 0%, #243b55 100%);
+  background-size:
+    200px 200px,
+    180px 180px,
+    150px 150px,
+    120px 120px,
+    100px 100px,
+    80px 80px,
+    100% 100%;
+}

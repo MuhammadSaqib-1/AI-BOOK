@@ -1,0 +1,150 @@
+.featuredChapters {
+  padding: 4rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: #000000; /* Solid black background */
+  /* Alternative: Use a subtle black gradient if preferred:
+  background: linear-gradient(135deg, #000000, #111111, #000000);
+  */
+}
+
+/* Pexels-style vector pattern with elegant elements - same as hero section for consistency */
+.featuredChapters::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    /* Elegant geometric shapes */
+    radial-gradient(circle at 15% 20%, rgba(100, 180, 255, 0.05) 20px, transparent 22px),
+    radial-gradient(circle at 85% 80%, rgba(150, 200, 255, 0.05) 15px, transparent 17px),
+    radial-gradient(circle at 25% 70%, rgba(200, 150, 255, 0.04) 12px, transparent 14px),
+    radial-gradient(circle at 75% 30%, rgba(255, 200, 150, 0.04) 18px, transparent 20px),
+    /* Subtle line elements */
+    linear-gradient(45deg, transparent 49%, rgba(100, 180, 255, 0.03) 50%, transparent 51%),
+    linear-gradient(-45deg, transparent 49%, rgba(150, 200, 255, 0.03) 50%, transparent 51%),
+    /* Abstract forms */
+    radial-gradient(ellipse at 10% 80%, rgba(255, 150, 200, 0.03) 25px, transparent 27px),
+    radial-gradient(ellipse at 90% 20%, rgba(150, 255, 200, 0.03) 22px, transparent 24px);
+  background-size:
+    200px 200px, /* Circle 1 */
+    200px 200px, /* Circle 2 */
+    200px 200px, /* Circle 3 */
+    200px 200px, /* Circle 4 */
+    60px 60px, /* Line 1 */
+    60px 60px, /* Line 2 */
+    300px 300px, /* Ellipse 1 */
+    300px 300px; /* Ellipse 2 */
+  z-index: 1;
+}
+
+.featuredChapters > div {
+  position: relative;
+  z-index: 2;
+}
+
+/* Dark mode specific styles - updated for black background */
+html[data-theme='dark'] .featuredChapters {
+  background: #000000; /* Consistent black background in dark mode */
+}
+
+.featuredChaptersTitle {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  font-weight: 700;
+}
+
+.featuredChaptersTitle::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  margin: 1.5rem auto;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.featuredChaptersSubtitle {
+  text-align: center;
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 3rem;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.chapterCard {
+  padding: 1rem;
+}
+
+.chapterCardContent {
+  padding: 2rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  height: 100%;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+  border: none; /* Removed border */
+}
+
+.chapterCardContent:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(31, 38, 135, 0.2);
+}
+
+.chapterTitle {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: white;
+  font-weight: 600;
+}
+
+.chapterDescription {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.chapterLink {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  background: rgba(255, 255, 255, 0.25);
+  border: none; /* Removed border */
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  font-size: 1rem;
+}
+
+.chapterLink:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+  text-decoration: none;
+  color: white;
+}
+
+@media screen and (max-width: 996px) {
+  .featuredChapters {
+    padding: 2rem 0;
+  }
+
+  .featuredChaptersTitle {
+    font-size: 2rem;
+  }
+
+  .chapterCard {
+    margin-bottom: 1.5rem;
+  }
+}
